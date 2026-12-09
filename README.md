@@ -19,7 +19,7 @@ dotnet run --project src/Portfolio/Portfolio.csproj
 ## Health check
 
 - `GET /health` returns HTTP 200 and a small JSON response when the web process is responding.
-- Render is configured with `healthCheckPath: /health`.
+- `render.yaml` declares `healthCheckPath: /health`. Set the live Render service's Health Check Path to `/health` as well; Blueprint configuration and an existing service's settings can otherwise drift.
 - External monitor URL: `https://portfolio-42ve.onrender.com/health`.
 
 A health endpoint reports application responsiveness; it does not itself prevent a host from sleeping or bypass plan limits.
