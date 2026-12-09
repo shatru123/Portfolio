@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: shatrughna-portfolio
+    name: Portfolio
     runtime: docker
     plan: free
-    region: singapore
+    region: oregon
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:

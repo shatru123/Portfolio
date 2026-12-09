@@ -12,6 +12,10 @@ var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+// Keep the conventional browser favicon path valid while serving the SVG source.
+app.MapGet("/favicon.ico", () => Results.Redirect("/favicon.svg", permanent: true))
+    .WithName("LegacyFaviconRedirect");
+
 // Lightweight uptime and platform health probe. No database or external
 // dependency is required, so monitoring does not create unnecessary load.
 app.MapGet("/health", () => Results.Ok(new
